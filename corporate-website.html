@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nexora — Strategic Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0b1b2e;
+    --navy-mid: #152840;
+    --gold: #c8a96e;
+    --gold-light: #e8d5a8;
+    --cream: #f7f4ef;
+    --text-dark: #1a1a2e;
+    --text-muted: #5c6370;
+    --white: #ffffff;
+    --border: rgba(200,169,110,0.18);
+    --radius: 4px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    color: var(--text-dark);
+    background: var(--white);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 5%;
+    background: rgba(11,27,46,0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    transition: padding 0.3s;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 600;
+    color: var(--white); letter-spacing: 0.02em;
+  }
+  .logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.75); text-decoration: none;
+    font-size: 0.875rem; font-weight: 400; letter-spacing: 0.04em;
+    text-transform: uppercase; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: transparent; border: 1px solid var(--gold);
+    color: var(--gold); padding: 0.55rem 1.4rem;
+    font-family: 'DM Sans', sans-serif; font-size: 0.8rem;
+    font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+    cursor: pointer; transition: background 0.2s, color 0.2s; border-radius: var(--radius);
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--navy); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); transition: 0.3s; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; align-items: center;
+    padding: 8rem 5% 5rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -10%; right: -5%;
+    width: 55%; height: 120%;
+    background: linear-gradient(135deg, rgba(200,169,110,0.06) 0%, rgba(200,169,110,0.0) 60%);
+    border-left: 1px solid rgba(200,169,110,0.12);
+    transform: skewX(-6deg);
+  }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; max-width: 1200px; margin: 0 auto; width: 100%; }
+  .hero-eyebrow {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--gold); }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+    font-weight: 600; line-height: 1.15;
+    color: var(--white); margin-bottom: 1.5rem;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold-light); }
+  .hero p {
+    font-size: 1.05rem; color: rgba(255,255,255,0.65);
+    line-height: 1.8; margin-bottom: 2.5rem; font-weight: 300;
+    max-width: 480px;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--navy);
+    padding: 0.85rem 2rem; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 0.875rem;
+    font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+    border-radius: var(--radius); transition: background 0.2s, transform 0.1s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-ghost {
+    background: transparent; color: rgba(255,255,255,0.8);
+    padding: 0.85rem 2rem; border: 1px solid rgba(255,255,255,0.2);
+    cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 0.875rem;
+    font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase;
+    border-radius: var(--radius); transition: border-color 0.2s, color 0.2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-stats { display: flex; flex-direction: column; gap: 1.5rem; }
+  .stat-card {
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+    padding: 1.5rem 1.75rem; border-radius: var(--radius);
+    border-left: 3px solid var(--gold);
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 400; color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.5); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 0.35rem; }
+
+  /* SECTION COMMON */
+  section { padding: 6rem 5%; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-tag {
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .section-tag::before { content: ''; display: block; width: 24px; height: 1px; background: var(--gold); }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+    font-weight: 600; color: var(--text-dark); line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 1rem; color: var(--text-muted); max-width: 540px; line-height: 1.8;
+  }
+  .section-header { margin-bottom: 3.5rem; }
+
+  /* ABOUT */
+  .about { background: var(--cream); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-image {
+    aspect-ratio: 4/3; background: var(--navy-mid);
+    border-radius: var(--radius); position: relative; overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .about-image::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+    background: var(--gold);
+  }
+  .about-image-inner {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.2); font-size: 0.8rem; letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .about-values { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
+  .value-item { display: flex; gap: 1rem; align-items: flex-start; }
+  .value-icon {
+    width: 36px; height: 36px; min-width: 36px;
+    background: rgba(200,169,110,0.12); border: 1px solid var(--border);
+    border-radius: var(--radius); display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .value-item h4 { font-size: 0.95rem; font-weight: 500; color: var(--text-dark); margin-bottom: 0.25rem; }
+  .value-item p { font-size: 0.875rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* SERVICES */
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .service-card {
+    background: var(--cream); padding: 2.25rem 1.75rem;
+    border: 1px solid rgba(200,169,110,0.15); border-radius: var(--radius);
+    position: relative; transition: border-color 0.25s, transform 0.2s;
+    overflow: hidden;
+  }
+  .service-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .service-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; width: 100%; height: 3px;
+    background: var(--gold); transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem; font-weight: 400; color: rgba(200,169,110,0.18);
+    line-height: 1; margin-bottom: 1.25rem;
+  }
+  .service-card h3 { font-size: 1.1rem; font-weight: 500; color: var(--text-dark); margin-bottom: 0.75rem; }
+  .service-card p { font-size: 0.875rem; color: var(--text-muted); line-height: 1.75; }
+  .service-card .service-link {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--gold); margin-top: 1.25rem;
+    text-decoration: none; transition: gap 0.2s;
+  }
+  .service-card:hover .service-link { gap: 0.7rem; }
+
+  /* PROCESS */
+  .process { background: var(--navy); }
+  .process .section-title { color: var(--white); }
+  .process .section-sub { color: rgba(255,255,255,0.5); }
+  .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-top: 3.5rem; }
+  .step {
+    background: var(--navy); padding: 2.5rem 1.75rem;
+    position: relative;
+    transition: background 0.25s;
+  }
+  .step:hover { background: var(--navy-mid); }
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; font-weight: 400; color: rgba(200,169,110,0.15);
+    line-height: 1; margin-bottom: 1.5rem;
+  }
+  .step h4 { font-size: 0.95rem; font-weight: 500; color: var(--white); margin-bottom: 0.6rem; }
+  .step p { font-size: 0.82rem; color: rgba(255,255,255,0.45); line-height: 1.7; }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--cream); }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .testimonial-card {
+    background: var(--white); padding: 2rem 1.75rem;
+    border: 1px solid rgba(200,169,110,0.15);
+    border-radius: var(--radius); display: flex; flex-direction: column;
+  }
+  .testimonial-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; color: var(--gold); line-height: 1;
+    margin-bottom: 0.75rem;
+  }
+  .testimonial-card p {
+    font-size: 0.9rem; color: var(--text-muted); line-height: 1.75;
+    flex: 1;
+  }
+  .testimonial-author { margin-top: 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
+  .author-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--navy); display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 500; color: var(--gold); letter-spacing: 0.04em;
+  }
+  .author-name { font-size: 0.875rem; font-weight: 500; color: var(--text-dark); }
+  .author-role { font-size: 0.78rem; color: var(--text-muted); }
+
+  /* CONTACT */
+  .contact { background: var(--navy); }
+  .contact .section-title { color: var(--white); }
+  .contact .section-sub { color: rgba(255,255,255,0.5); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label {
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.07em;
+    text-transform: uppercase; color: rgba(255,255,255,0.4);
+  }
+  .form-group input, .form-group textarea, .form-group select {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+    padding: 0.8rem 1rem; color: var(--white); font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; border-radius: var(--radius); outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: var(--gold);
+  }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-group select option { background: var(--navy); }
+  .contact-info { display: flex; flex-direction: column; gap: 2rem; padding-top: 0.5rem; }
+  .contact-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; color: var(--white); margin-bottom: 0.5rem;
+  }
+  .contact-info p { font-size: 0.9rem; color: rgba(255,255,255,0.45); line-height: 1.8; }
+  .contact-details { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-detail { display: flex; gap: 0.75rem; align-items: flex-start; }
+  .detail-icon {
+    width: 32px; height: 32px; min-width: 32px;
+    background: rgba(200,169,110,0.1); border: 1px solid var(--border);
+    border-radius: var(--radius); display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+  }
+  .detail-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gold); margin-bottom: 0.2rem; }
+  .detail-value { font-size: 0.875rem; color: rgba(255,255,255,0.65); }
+
+  /* FOOTER */
+  footer {
+    background: #060e18; padding: 3rem 5%;
+    border-top: 1px solid var(--border);
+  }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+  .footer-left .logo { font-size: 1.25rem; }
+  .footer-left p { font-size: 0.8rem; color: rgba(255,255,255,0.3); margin-top: 0.4rem; }
+  .footer-links { display: flex; gap: 1.75rem; list-style: none; }
+  .footer-links a { font-size: 0.8rem; color: rgba(255,255,255,0.35); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-content > * { animation: fadeUp 0.7s ease both; }
+  .hero-content > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero-content > *:nth-child(2) { animation-delay: 0.25s; }
+  .hero-content > *:nth-child(3) { animation-delay: 0.4s; }
+  .hero-content > *:nth-child(4) { animation-delay: 0.55s; }
+  .hero-stats > * { animation: fadeUp 0.7s ease both; }
+  .hero-stats > *:nth-child(1) { animation-delay: 0.3s; }
+  .hero-stats > *:nth-child(2) { animation-delay: 0.45s; }
+  .hero-stats > *:nth-child(3) { animation-delay: 0.6s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .hero-stats { flex-direction: row; flex-wrap: wrap; }
+    .stat-card { flex: 1; min-width: 160px; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr 1fr; }
+    .about-image { display: none; }
+    nav { padding: 1rem 5%; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+  }
+  @media (max-width: 600px) {
+    .services-grid, .testimonials-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-inner { flex-direction: column; text-align: center; }
+  }
+
+  /* TOAST */
+  #toast {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+    background: var(--gold); color: var(--navy);
+    padding: 0.85rem 1.5rem; border-radius: var(--radius);
+    font-size: 0.875rem; font-weight: 500;
+    opacity: 0; transform: translateY(12px);
+    transition: opacity 0.3s, transform 0.3s;
+    pointer-events: none;
+  }
+  #toast.show { opacity: 1; transform: translateY(0); }
+
+  /* MOBILE NAV */
+  .mobile-nav {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: var(--navy); z-index: 99;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2rem; transform: translateX(-100%); transition: transform 0.35s ease;
+  }
+  .mobile-nav.open { transform: translateX(0); }
+  .mobile-nav a {
+    font-size: 1.5rem; color: rgba(255,255,255,0.8); text-decoration: none;
+    font-family: 'Playfair Display', serif; transition: color 0.2s;
+  }
+  .mobile-nav a:hover { color: var(--gold); }
+</style>
+</head>
+<body>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#about" onclick="closeMobileNav()">About</a>
+  <a href="#services" onclick="closeMobileNav()">Services</a>
+  <a href="#process" onclick="closeMobileNav()">Process</a>
+  <a href="#testimonials" onclick="closeMobileNav()">Clients</a>
+  <a href="#contact" onclick="closeMobileNav()">Contact</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Nexora<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#testimonials">Clients</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get in touch</button>
+  <div class="hamburger" id="hamburger" onclick="toggleMobileNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Strategic Advisory</div>
+      <h1>Transforming Ideas into <em>Market Leaders</em></h1>
+      <p>We partner with ambitious organisations to deliver structured growth, operational excellence, and long-term competitive advantage in rapidly evolving markets.</p>
+      <div class="hero-actions">
+        <a href="#services" class="btn-primary">Our Services</a>
+        <a href="#contact" class="btn-ghost">Start a Project</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <div class="stat-num">240+</div>
+        <div class="stat-label">Projects delivered globally</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">18yr</div>
+        <div class="stat-label">Industry expertise</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">96%</div>
+        <div class="stat-label">Client retention rate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+            <div class="about-image" style="padding:0; overflow:hidden;">
+        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2MDAgNDUwIiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQ1MCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6IzBiMWIyZSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiMxNTI4NDAiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImdvbGQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3R5bGU9InN0b3AtY29sb3I6I2M4YTk2ZSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0eWxlPSJzdG9wLWNvbG9yOiNlOGQ1YTgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iNDUwIiBmaWxsPSJ1cmwoI2JnKSIvPgogIDxnIHN0cm9rZT0iI2M4YTk2ZSIgc3Ryb2tlLW9wYWNpdHk9IjAuMDUiIHN0cm9rZS13aWR0aD0iMC41Ij4KICAgIDxsaW5lIHgxPSIwIiB5MT0iNzUiIHgyPSI2MDAiIHkyPSI3NSIvPjxsaW5lIHgxPSIwIiB5MT0iMTUwIiB4Mj0iNjAwIiB5Mj0iMTUwIi8+CiAgICA8bGluZSB4MT0iMCIgeTE9IjIyNSIgeDI9IjYwMCIgeTI9IjIyNSIvPjxsaW5lIHgxPSIwIiB5MT0iMzAwIiB4Mj0iNjAwIiB5Mj0iMzAwIi8+CiAgICA8bGluZSB4MT0iMCIgeTE9IjM3NSIgeDI9IjYwMCIgeTI9IjM3NSIvPgogICAgPGxpbmUgeDE9IjEwMCIgeTE9IjAiIHgyPSIxMDAiIHkyPSI0NTAiLz48bGluZSB4MT0iMjAwIiB5MT0iMCIgeDI9IjIwMCIgeTI9IjQ1MCIvPgogICAgPGxpbmUgeDE9IjMwMCIgeTE9IjAiIHgyPSIzMDAiIHkyPSI0NTAiLz48bGluZSB4MT0iNDAwIiB5MT0iMCIgeDI9IjQwMCIgeTI9IjQ1MCIvPgogICAgPGxpbmUgeDE9IjUwMCIgeTE9IjAiIHgyPSI1MDAiIHkyPSI0NTAiLz4KICA8L2c+CiAgPHBvbHlnb24gcG9pbnRzPSI0MjAsMCA2MDAsMCA2MDAsMTgwIiBmaWxsPSIjYzhhOTZlIiBvcGFjaXR5PSIwLjA0Ii8+CiAgPHJlY3QgeD0iMzAiIHk9IjE4MCIgd2lkdGg9IjU1IiBoZWlnaHQ9IjIyMCIgZmlsbD0iIzFhMzA1MCIgcng9IjIiLz4KICA8cmVjdCB4PSIzNSIgeT0iMTYwIiB3aWR0aD0iNDUiIGhlaWdodD0iMjMwIiBmaWxsPSIjMWUzYTVjIiByeD0iMiIvPgogIDxnIGZpbGw9IiNjOGE5NmUiIG9wYWNpdHk9IjAuMyI+CiAgICA8cmVjdCB4PSI0MSIgeT0iMTcwIiB3aWR0aD0iOCIgaGVpZ2h0PSI2IiByeD0iMSIvPjxyZWN0IHg9IjU0IiB5PSIxNzAiIHdpZHRoPSI4IiBoZWlnaHQ9IjYiIHJ4PSIxIi8+CiAgICA8cmVjdCB4PSI2NyIgeT0iMTcwIiB3aWR0aD0iOCIgaGVpZ2h0PSI2IiByeD0iMSIvPjxyZWN0IHg9IjQxIiB5PSIxODQiIHdpZHRoPSI4IiBoZWlnaHQ9IjYiIHJ4PSIxIi8+CiAgICA8cmVjdCB4PSI1NCIgeT0iMTg0IiB3aWR0aD0iOCIgaGVpZ2h0PSI2IiByeD0iMSIvPjxyZWN0IHg9IjY3IiB5PSIxODQiIHdpZHRoPSI4IiBoZWlnaHQ9IjYiIHJ4PSIxIi8+CiAgICA8cmVjdCB4PSI0MSIgeT0iMTk4IiB3aWR0aD0iOCIgaGVpZ2h0PSI2IiByeD0iMSIvPjxyZWN0IHg9IjY3IiB5PSIxOTgiIHdpZHRoPSI4IiBoZWlnaHQ9IjYiIHJ4PSIxIi8+CiAgICA8cmVjdCB4PSI0MSIgeT0iMjEyIiB3aWR0aD0iOCIgaGVpZ2h0PSI2IiByeD0iMSIvPjxyZWN0IHg9IjU0IiB5PSIyMTIiIHdpZHRoPSI4IiBoZWlnaHQ9IjYiIHJ4PSIxIi8+CiAgICA8cmVjdCB4PSI2NyIgeT0iMjEyIiB3aWR0aD0iOCIgaGVpZ2h0PSI2IiByeD0iMSIvPgogIDwvZz4KICA8cmVjdCB4PSI1MTAiIHk9IjIwMCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjIwMCIgZmlsbD0iIzFhMzA1MCIgcng9IjIiLz4KICA8cmVjdCB4PSI1MjAiIHk9IjE1MCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjI1MCIgZmlsbD0iIzFlM2E1YyIgcng9IjIiLz4KICA8ZyBmaWxsPSIjYzhhOTZlIiBvcGFjaXR5PSIwLjMiPgogICAgPHJlY3QgeD0iNTI2IiB5PSIxNjAiIHdpZHRoPSI3IiBoZWlnaHQ9IjUiIHJ4PSIxIi8+PHJlY3QgeD0iNTM4IiB5PSIxNjAiIHdpZHRoPSI3IiBoZWlnaHQ9IjUiIHJ4PSIxIi8+CiAgICA8cmVjdCB4PSI1NTAiIHk9IjE2MCIgd2lkdGg9IjciIGhlaWdodD0iNSIgcng9IjEiLz48cmVjdCB4PSI1MjYiIHk9IjE3MiIgd2lkdGg9IjciIGhlaWdodD0iNSIgcng9IjEiLz4KICAgIDxyZWN0IHg9IjU1MCIgeT0iMTcyIiB3aWR0aD0iNyIgaGVpZ2h0PSI1IiByeD0iMSIvPjxyZWN0IHg9IjUyNiIgeT0iMTg0IiB3aWR0aD0iNyIgaGVpZ2h0PSI1IiByeD0iMSIvPgogICAgPHJlY3QgeD0iNTM4IiB5PSIxODQiIHdpZHRoPSI3IiBoZWlnaHQ9IjUiIHJ4PSIxIi8+PHJlY3QgeD0iNTUwIiB5PSIxODQiIHdpZHRoPSI3IiBoZWlnaHQ9IjUiIHJ4PSIxIi8+CiAgPC9nPgogIDxyZWN0IHg9IjEwMCIgeT0iMjgwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjEyIiBmaWxsPSIjMWUzYTVjIiByeD0iMyIvPgogIDxyZWN0IHg9IjExMCIgeT0iMjkyIiB3aWR0aD0iOCIgaGVpZ2h0PSI2MCIgZmlsbD0iIzFhMzA1MCIgcng9IjIiLz4KICA8cmVjdCB4PSI0ODAiIHk9IjI5MiIgd2lkdGg9IjgiIGhlaWdodD0iNjAiIGZpbGw9IiMxYTMwNTAiIHJ4PSIyIi8+CiAgPHJlY3QgeD0iMjIwIiB5PSIyNDAiIHdpZHRoPSIxMDAiIGhlaWdodD0iNjUiIGZpbGw9IiMwZjI1NDAiIHJ4PSI0IiBzdHJva2U9IiNjOGE5NmUiIHN0cm9rZS13aWR0aD0iMC44IiBzdHJva2Utb3BhY2l0eT0iMC40Ii8+CiAgPHJlY3QgeD0iMjI1IiB5PSIyNDUiIHdpZHRoPSI5MCIgaGVpZ2h0PSI1NSIgZmlsbD0iIzBhMWUzNSIgcng9IjIiLz4KICA8cmVjdCB4PSIyMzAiIHk9IjI1MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjQiIGZpbGw9IiNjOGE5NmUiIG9wYWNpdHk9IjAuNSIgcng9IjEiLz4KICA8cmVjdCB4PSIyMzAiIHk9IjI1OCIgd2lkdGg9IjgwIiBoZWlnaHQ9IjMiIGZpbGw9IiNjOGE5NmUiIG9wYWNpdHk9IjAuMiIgcng9IjEiLz4KICA8cmVjdCB4PSIyMzAiIHk9IjI2NCIgd2lkdGg9IjcwIiBoZWlnaHQ9IjMiIGZpbGw9IiNjOGE5NmUiIG9wYWNpdHk9IjAuMiIgcng9IjEiLz4KICA8cmVjdCB4PSIyNjAiIHk9IjI3MCIgd2lkdGg9IjgiIGhlaWdodD0iMjAiIGZpbGw9IiNjOGE5NmUiIG9wYWNpdHk9IjAuNiIgcng9IjEiLz4KICA8cmVjdCB4PSIyNzIiIHk9IjI2MyIgd2lkdGg9IjgiIGhlaWdodD0iMjciIGZpbGw9IiNjOGE5NmUiIG9wYWNpdHk9IjAuOCIgcng9IjEiLz4KICA8cmVjdCB4PSIyODQiIHk9IjI2NyIgd2lkdGg9IjgiIGhlaWdodD0iMjMiIGZpbGw9IiNjOGE5NmUiIG9wYWNpdHk9IjAuNSIgcng9IjEiLz4KICA8cmVjdCB4PSIyOTYiIHk9IjI1OSIgd2lkdGg9IjgiIGhlaWdodD0iMzEiIGZpbGw9IiNjOGE5NmUiIG9wYWNpdHk9IjAuOSIgcng9IjEiLz4KICA8cmVjdCB4PSIyMTAiIHk9IjI5MCIgd2lkdGg9IjEyMCIgaGVpZ2h0PSI3IiBmaWxsPSIjMWEzMDUwIiByeD0iMyIvPgogIDxyZWN0IHg9IjM2MCIgeT0iMjU1IiB3aWR0aD0iNjUiIGhlaWdodD0iODUiIGZpbGw9IiMxZTNhNWMiIHJ4PSIzIiBzdHJva2U9IiNjOGE5NmUiIHN0cm9rZS13aWR0aD0iMC42IiBzdHJva2Utb3BhY2l0eT0iMC4zIi8+CiAgPHJlY3QgeD0iMzU1IiB5PSIyNTAiIHdpZHRoPSI2NSIgaGVpZ2h0PSI4NSIgZmlsbD0iIzI0M2Q1YSIgcng9IjMiIHN0cm9rZT0iI2M4YTk2ZSIgc3Ryb2tlLXdpZHRoPSIwLjYiIHN0cm9rZS1vcGFjaXR5PSIwLjIiLz4KICA8ZyBmaWxsPSIjYzhhOTZlIiBvcGFjaXR5PSIwLjM1Ij4KICAgIDxyZWN0IHg9IjM2MyIgeT0iMjYwIiB3aWR0aD0iNDAiIGhlaWdodD0iMi41IiByeD0iMSIvPjxyZWN0IHg9IjM2MyIgeT0iMjY3IiB3aWR0aD0iMzUiIGhlaWdodD0iMiIgcng9IjEiLz4KICAgIDxyZWN0IHg9IjM2MyIgeT0iMjczIiB3aWR0aD0iMzgiIGhlaWdodD0iMiIgcng9IjEiLz48cmVjdCB4PSIzNjMiIHk9IjI3OSIgd2lkdGg9IjMwIiBoZWlnaHQ9IjIiIHJ4PSIxIi8+CiAgICA8cmVjdCB4PSIzNjMiIHk9IjI4NSIgd2lkdGg9IjM2IiBoZWlnaHQ9IjIiIHJ4PSIxIi8+PHJlY3QgeD0iMzYzIiB5PSIyOTEiIHdpZHRoPSIyOCIgaGVpZ2h0PSIyIiByeD0iMSIvPgogICAgPHJlY3QgeD0iMzYzIiB5PSIyOTciIHdpZHRoPSIzNCIgaGVpZ2h0PSIyIiByeD0iMSIvPgogIDwvZz4KICA8cmVjdCB4PSIxNTUiIHk9IjI2NSIgd2lkdGg9IjMwIiBoZWlnaHQ9IjI4IiBmaWxsPSIjMWUzYTVjIiByeD0iNCIgc3Ryb2tlPSIjYzhhOTZlIiBzdHJva2Utd2lkdGg9IjAuOCIgc3Ryb2tlLW9wYWNpdHk9IjAuNSIvPgogIDxyZWN0IHg9IjE1NSIgeT0iMjY1IiB3aWR0aD0iMzAiIGhlaWdodD0iNyIgZmlsbD0iI2M4YTk2ZSIgb3BhY2l0eT0iMC4yIiByeD0iNCIvPgogIDxwYXRoIGQ9Ik0xODUgMjcyIFExOTggMjcyIDE5OCAyODAgUTE5OCAyODggMTg1IDI4OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYzhhOTZlIiBzdHJva2Utd2lkdGg9IjEuMiIgc3Ryb2tlLW9wYWNpdHk9IjAuNCIvPgogIDxjaXJjbGUgY3g9IjE2MCIgY3k9IjIxOCIgcj0iMTgiIGZpbGw9IiMyNDNkNWEiIHN0cm9rZT0iI2M4YTk2ZSIgc3Ryb2tlLXdpZHRoPSIxIiBzdHJva2Utb3BhY2l0eT0iMC41Ii8+CiAgPGNpcmNsZSBjeD0iMTYwIiBjeT0iMjEyIiByPSI4IiBmaWxsPSIjYzhhOTZlIiBvcGFjaXR5PSIwLjciLz4KICA8cGF0aCBkPSJNMTQzIDI0MCBRMTQzIDIyOCAxNjAgMjI4IFExNzcgMjI4IDE3NyAyNDAiIGZpbGw9IiMyNDNkNWEiIHN0cm9rZT0iI2M4YTk2ZSIgc3Ryb2tlLXdpZHRoPSIwLjgiIHN0cm9rZS1vcGFjaXR5PSIwLjQiLz4KICA8Y2lyY2xlIGN4PSIzMDAiIGN5PSIyMTAiIHI9IjIwIiBmaWxsPSIjMmE0NTYwIiBzdHJva2U9IiNjOGE5NmUiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2Utb3BhY2l0eT0iMC42Ii8+CiAgPGNpcmNsZSBjeD0iMzAwIiBjeT0iMjAzIiByPSI5IiBmaWxsPSIjYzhhOTZlIiBvcGFjaXR5PSIwLjgiLz4KICA8cGF0aCBkPSJNMjgxIDIzNSBRMjgxIDIyMiAzMDAgMjIyIFEzMTkgMjIyIDMxOSAyMzUiIGZpbGw9IiMyYTQ1NjAiIHN0cm9rZT0iI2M4YTk2ZSIgc3Ryb2tlLXdpZHRoPSIwLjgiIHN0cm9rZS1vcGFjaXR5PSIwLjUiLz4KICA8Y2lyY2xlIGN4PSI0NDAiIGN5PSIyMTgiIHI9IjE4IiBmaWxsPSIjMjQzZDVhIiBzdHJva2U9IiNjOGE5NmUiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLW9wYWNpdHk9IjAuNSIvPgogIDxjaXJjbGUgY3g9IjQ0MCIgY3k9IjIxMiIgcj0iOCIgZmlsbD0iI2M4YTk2ZSIgb3BhY2l0eT0iMC43Ii8+CiAgPHBhdGggZD0iTTQyMyAyNDAgUTQyMyAyMjggNDQwIDIyOCBRNDU3IDIyOCA0NTcgMjQwIiBmaWxsPSIjMjQzZDVhIiBzdHJva2U9IiNjOGE5NmUiIHN0cm9rZS13aWR0aD0iMC44IiBzdHJva2Utb3BhY2l0eT0iMC40Ii8+CiAgPGxpbmUgeDE9IjE3OCIgeTE9IjIyNSIgeDI9IjI4MSIgeTI9IjIyOCIgc3Ryb2tlPSIjYzhhOTZlIiBzdHJva2Utd2lkdGg9IjAuNiIgc3Ryb2tlLW9wYWNpdHk9IjAuMiIgc3Ryb2tlLWRhc2hhcnJheT0iNCwzIi8+CiAgPGxpbmUgeDE9IjMxOSIgeTE9IjIyOCIgeDI9IjQyMyIgeTI9IjIyNSIgc3Ryb2tlPSIjYzhhOTZlIiBzdHJva2Utd2lkdGg9IjAuNiIgc3Ryb2tlLW9wYWNpdHk9IjAuMiIgc3Ryb2tlLWRhc2hhcnJheT0iNCwzIi8+CiAgPHJlY3QgeD0iMCIgeT0iNDQ2IiB3aWR0aD0iNjAwIiBoZWlnaHQ9IjQiIGZpbGw9InVybCgjZ29sZCkiIG9wYWNpdHk9IjAuOCIvPgogIDx0ZXh0IHg9IjMwMCIgeT0iNDgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIxMyIgZmlsbD0iI2M4YTk2ZSIgb3BhY2l0eT0iMC43IiBsZXR0ZXItc3BhY2luZz0iNCI+U1RSQVRFR0lDIEFEVklTT1JZPC90ZXh0PgogIDxsaW5lIHgxPSIxMjAiIHkxPSI0NCIgeDI9IjIyMCIgeTI9IjQ0IiBzdHJva2U9IiNjOGE5NmUiIHN0cm9rZS13aWR0aD0iMC42IiBzdHJva2Utb3BhY2l0eT0iMC40Ii8+CiAgPGxpbmUgeDE9IjM4MCIgeTE9IjQ0IiB4Mj0iNDgwIiB5Mj0iNDQiIHN0cm9rZT0iI2M4YTk2ZSIgc3Ryb2tlLXdpZHRoPSIwLjYiIHN0cm9rZS1vcGFjaXR5PSIwLjQiLz4KICA8cmVjdCB4PSI4MCIgeT0iODAiIHdpZHRoPSIxMTAiIGhlaWdodD0iNTUiIGZpbGw9IiMxZTNhNWMiIHJ4PSI0IiBzdHJva2U9IiNjOGE5NmUiIHN0cm9rZS13aWR0aD0iMC44IiBzdHJva2Utb3BhY2l0eT0iMC40Ii8+CiAgPHRleHQgeD0iMTM1IiB5PSIxMDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIyMCIgZmlsbD0iI2M4YTk2ZSIgZm9udC13ZWlnaHQ9ImJvbGQiPjk2JTwvdGV4dD4KICA8dGV4dCB4PSIxMzUiIHk9IjEyMiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IkFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjgiIGZpbGw9IiNjOGE5NmUiIG9wYWNpdHk9IjAuNSIgbGV0dGVyLXNwYWNpbmc9IjEuNSI+UkVURU5USU9OPC90ZXh0PgogIDxyZWN0IHg9IjQxMCIgeT0iODAiIHdpZHRoPSIxMTAiIGhlaWdodD0iNTUiIGZpbGw9IiMxZTNhNWMiIHJ4PSI0IiBzdHJva2U9IiNjOGE5NmUiIHN0cm9rZS13aWR0aD0iMC44IiBzdHJva2Utb3BhY2l0eT0iMC40Ii8+CiAgPHRleHQgeD0iNDY1IiB5PSIxMDUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIyMCIgZmlsbD0iI2M4YTk2ZSIgZm9udC13ZWlnaHQ9ImJvbGQiPjI0MCs8L3RleHQ+CiAgPHRleHQgeD0iNDY1IiB5PSIxMjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSI4IiBmaWxsPSIjYzhhOTZlIiBvcGFjaXR5PSIwLjUiIGxldHRlci1zcGFjaW5nPSIxLjUiPlBST0pFQ1RTPC90ZXh0PgogIDxyZWN0IHg9IjI0MCIgeT0iNzIiIHdpZHRoPSIxMjAiIGhlaWdodD0iNTUiIGZpbGw9IiMxZTNhNWMiIHJ4PSI0IiBzdHJva2U9IiNjOGE5NmUiIHN0cm9rZS13aWR0aD0iMSIgc3Ryb2tlLW9wYWNpdHk9IjAuNiIvPgogIDx0ZXh0IHg9IjMwMCIgeT0iOTciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIyMCIgZmlsbD0iI2M4YTk2ZSIgZm9udC13ZWlnaHQ9ImJvbGQiPjE4eXI8L3RleHQ+CiAgPHRleHQgeD0iMzAwIiB5PSIxMTQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSI4IiBmaWxsPSIjYzhhOTZlIiBvcGFjaXR5PSIwLjUiIGxldHRlci1zcGFjaW5nPSIxLjUiPkVYUEVSVElTRTwvdGV4dD4KPC9zdmc+" alt="Nexora Strategic Advisory" style="width:100%;height:100%;object-fit:cover;display:block;" />
+      </div>
+      <div>
+        <div class="section-tag">Who we are</div>
+        <h2 class="section-title">A Firm Built on Precision and Partnership</h2>
+        <p class="section-sub">Nexora was founded on the conviction that great strategy and disciplined execution are inseparable. We work alongside leadership teams — not at arm's length — to drive meaningful, measurable change.</p>
+        <div class="about-values">
+          <div class="value-item">
+            <div class="value-icon">⚡</div>
+            <div>
+              <h4>Agile Execution</h4>
+              <p>We move quickly without sacrificing rigour, delivering structured outcomes from day one of every engagement.</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">🔍</div>
+            <div>
+              <h4>Deep Specialisation</h4>
+              <p>Our teams hold deep domain expertise across finance, technology, and operations — not generalist advice.</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">🤝</div>
+            <div>
+              <h4>Long-term Partnership</h4>
+              <p>We measure success by your results, which is why 96% of clients re-engage within 12 months.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">What we do</div>
+      <h2 class="section-title">Services Designed Around Your Goals</h2>
+      <p class="section-sub">From market entry to operational transformation, our practice areas cover the full spectrum of business growth.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <h3>Strategy & Market Entry</h3>
+        <p>Rigorous market analysis, competitive positioning, and go-to-market roadmaps that reduce risk and accelerate growth in new territories.</p>
+        <a href="#contact" class="service-link">Learn more →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <h3>Operational Excellence</h3>
+        <p>Process redesign, efficiency audits, and performance frameworks that eliminate bottlenecks and scale your operational capacity.</p>
+        <a href="#contact" class="service-link">Learn more →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <h3>Financial Advisory</h3>
+        <p>Capital structure optimisation, M&A advisory, and financial modelling to support high-stakes decisions with clarity and confidence.</p>
+        <a href="#contact" class="service-link">Learn more →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <h3>Digital Transformation</h3>
+        <p>Technology strategy, vendor selection, and change management to modernise infrastructure without disrupting business continuity.</p>
+        <a href="#contact" class="service-link">Learn more →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-num">05</div>
+        <h3>Leadership Development</h3>
+        <p>Executive coaching, succession planning, and organisational design that builds the internal capability to sustain growth independently.</p>
+        <a href="#contact" class="service-link">Learn more →</a>
+      </div>
+      <div class="service-card">
+        <div class="service-num">06</div>
+        <h3>Risk & Governance</h3>
+        <p>Enterprise risk frameworks, regulatory compliance advisory, and board-level governance structures that protect long-term enterprise value.</p>
+        <a href="#contact" class="service-link">Learn more →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="section-inner">
+    <div class="section-tag">How we work</div>
+    <h2 class="section-title">A Four-Stage Engagement Model</h2>
+    <p class="section-sub">Every engagement follows the same disciplined process — adapted to your context, not applied generically.</p>
+    <div class="process-steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h4>Discovery</h4>
+        <p>We immerse ourselves in your business — stakeholder interviews, data review, and competitive landscape analysis — to diagnose root causes, not symptoms.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h4>Strategy Design</h4>
+        <p>We co-develop a strategic blueprint with clear objectives, success metrics, and a prioritised roadmap aligned to your resources and timeline.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h4>Implementation</h4>
+        <p>Our teams work embedded alongside yours — driving execution, managing dependencies, and adapting to emerging challenges in real time.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h4>Sustain & Scale</h4>
+        <p>We hand over embedded capabilities, track outcomes against benchmarks, and remain available as a long-term strategic partner.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag">Client voices</div>
+      <h2 class="section-title">What Our Partners Say</h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <p>Nexora's strategic rigour gave our board the confidence to greenlight an expansion we'd delayed for two years. The results exceeded every projection within 18 months.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">SR</div>
+          <div>
+            <div class="author-name">Sophia R.</div>
+            <div class="author-role">CEO, Meridian Capital</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <p>What distinguished them was genuine partnership — they challenged our assumptions constructively and stayed accountable to outcomes, not just deliverables.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">JM</div>
+          <div>
+            <div class="author-name">James M.</div>
+            <div class="author-role">COO, Vanta Group</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-quote">"</div>
+        <p>The operational transformation programme they led reduced our cost base by 22% while improving service quality scores. A genuinely rare combination of strategic and executional talent.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">AL</div>
+          <div>
+            <div class="author-name">Amara L.</div>
+            <div class="author-role">MD, Kestrel Logistics</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div>
+        <div class="section-tag">Get in touch</div>
+        <h2 class="section-title" style="color:var(--white)">Let's Start a Conversation</h2>
+        <p class="section-sub">Whether you have a defined brief or an early-stage idea, we welcome the conversation. Our team typically responds within one business day.</p>
+        <div class="contact-details" style="margin-top:2.5rem">
+          <div class="contact-detail">
+            <div class="detail-icon">📍</div>
+            <div>
+              <div class="detail-label">Location</div>
+              <div class="detail-value">Noida · India </div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="detail-icon">✉️</div>
+            <div>
+              <div class="detail-label">Email</div>
+              <div class="detail-value"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="ddb5b8b1b1b29db3b8a5b2afbcf3beb2">[email&#160;protected]</a></div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="detail-icon">📞</div>
+            <div>
+              <div class="detail-label">Phone</div>
+              <div class="detail-value">+44 20 7123 4567</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First name</label>
+              <input type="text" placeholder="Aryan" />
+            </div>
+            <div class="form-group">
+              <label>Last name</label>
+              <input type="text" placeholder="Atrish" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email address</label>
+            <input type="email" placeholder="alex@company.com" />
+          </div>
+          <div class="form-group">
+            <label>Organisation</label>
+            <input type="text" placeholder="Company name" />
+          </div>
+          <div class="form-group">
+            <label>Service of interest</label>
+            <select>
+              <option value="" disabled selected>Select a service</option>
+              <option>Strategy & Market Entry</option>
+              <option>Operational Excellence</option>
+              <option>Financial Advisory</option>
+              <option>Digital Transformation</option>
+              <option>Leadership Development</option>
+              <option>Risk & Governance</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="Tell us about your project or challenge..."></textarea>
+          </div>
+          <button class="btn-primary" id="submitBtn" onclick="handleSubmit()" style="align-self:flex-start; cursor:pointer;">Send enquiry</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-left">
+      <div class="logo">Nexora<span>.</span></div>
+      <p>© 2026 Nexora Advisory. All rights reserved.</p>
+      <p style="font-size:0.75rem; color:rgba(255,255,255,0.2); margin-top:0.25rem;">Developed by Aryan Atrish</p>
+    </div>
+    <ul class="footer-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#">Privacy</a></li>
+    </ul>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div id="toast">Message sent — we'll be in touch soon.</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  function toggleMobileNav() {
+    document.getElementById('mobileNav').classList.toggle('open');
+  }
+  function closeMobileNav() {
+    document.getElementById('mobileNav').classList.remove('open');
+  }
+
+  function handleSubmit() {
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3500);
+  }
+
+  // Scroll spy highlight nav (optional enhancement)
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current
+        ? 'var(--gold)' : '';
+    });
+  });
+
+  // Intersection-based fade-in for cards
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .testimonial-card, .step, .stat-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
